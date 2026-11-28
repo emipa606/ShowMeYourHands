@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Show Me Your Hands analysis</title>
+</head>
+<body>
+<h1>Show Me Your Hands analysis</h1>
+<h1 id="recommendations">Recommendations</h1>
+<h3 id="correct-hand-orientation-and-rendering-order">1. Correct Hand Orientation and Rendering Order</h3>
+<p><strong>Priority:</strong> High<br />
+<strong>Title:</strong> Fix Hand Orientation and Rendering Order<br />
+<strong>Implementation Idea:</strong> Investigate the rendering pipeline and ensure hands are positioned and oriented correctly based on the pawn's current animation and position. This may involve adjusting draw order and ensuring hand transforms are correctly applied.<br />
+<strong>Confidence:</strong> Medium<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/BT2YHzLo">Trello Card</a></p>
+<h3 id="handle-ratkin-hand-disappearance">2. Handle Ratkin Hand Disappearance</h3>
+<p><strong>Priority:</strong> Medium<br />
+<strong>Title:</strong> Fix Ratkin Hand Disappearance<br />
+<strong>Implementation Idea:</strong> Check if the Ratkin pawn type is being handled correctly. Ensure that hand rendering is enabled and not being overridden by other mod settings or conditions.<br />
+<strong>Confidence:</strong> Medium<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/KdzV1B6o">Trello Card</a></p>
+<h3 id="compatibility-with-kindred-vampires-melee-animations">3. Compatibility with Kindred - Vampires Melee Animations</h3>
+<p><strong>Priority:</strong> Medium<br />
+<strong>Title:</strong> Ensure Compatibility with Kindred - Vampires Melee Animations<br />
+<strong>Implementation Idea:</strong> Review the animation handling code to ensure it correctly integrates with Kindred - Vampires melee animations. Check if there are any conflicts or misalignments that need to be resolved.<br />
+<strong>Confidence:</strong> Medium<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/5eXrnrlq">Trello Card</a></p>
+<h3 id="add-hands-for-cuddle-interactions">4. Add Hands for Cuddle Interactions</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Add Hands for Cuddle Interactions<br />
+<strong>Implementation Idea:</strong> Identify the specific interactions where hands are needed and modify the code to render hands during these interactions. This may involve adding new conditions or modifying existing ones.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/MEEUcVME">Trello Card</a></p>
+<h3 id="add-tech-level-check-for-recolor-to-armor">5. Add Tech Level Check for Recolor to Armor</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Add Tech Level Check for Recolor to Armor<br />
+<strong>Implementation Idea:</strong> Implement a check to ensure that the &quot;recolor to armor&quot; feature is only active for pawns with armor tech level equal to or higher than a specified threshold (e.g., Spacer level).<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/G5HRx1Q5">Trello Card</a></p>
+<h3 id="disable-hands-while-wearing-exosuit">6. Disable Hands While Wearing Exosuit</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Disable Hands While Wearing Exosuit<br />
+<strong>Implementation Idea:</strong> Modify the code to disable hand rendering when a pawn is wearing an exosuit. This may involve adding a condition to check if the pawn is wearing an exosuit and adjusting the hand rendering logic accordingly.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/EbgfTMlw">Trello Card</a></p>
+<h3 id="handle-dragoon-weapon-switching">7. Handle Dragoon Weapon Switching</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Handle Dragoon Weapon Switching<br />
+<strong>Implementation Idea:</strong> Ensure that when a pawn is inside a dragoon, its hands are not used, but when it exits, hands are equipped with the same weapon. This may involve adding conditions to check the pawn's location and adjusting hand rendering logic accordingly.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/OmNQb7vE">Trello Card</a></p>
+<h3 id="fix-hand-size-with-big-and-small-genes">8. Fix Hand Size with Big and Small Genes</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Fix Hand Size with Big and Small Genes<br />
+<strong>Implementation Idea:</strong> Investigate why hand size does not change with Big and Small genes. Ensure that the hand size calculation is correctly integrated with gene body size multipliers.<br />
+<strong>Confidence:</strong> Medium<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/J4xTJDCE">Trello Card</a></p>
+<h1 id="deferred-work">Deferred Work</h1>
+<h3 id="compatibility-with-3d-rendering">9. Compatibility with 3D Rendering</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Explore Compatibility with 3D Rendering<br />
+<strong>Implementation Idea:</strong> Investigate the possibility of adding 3D rendering support, as suggested by the user. This may involve significant architectural changes and compatibility checks with existing 3D rendering frameworks.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/s0J7lOCi">Trello Card</a></p>
+<h3 id="delay-in-hand-animation-with-yayos-animation">10. Delay in Hand Animation with Yayo's Animation</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Investigate Delay in Hand Animation with Yayo's Animation<br />
+<strong>Implementation Idea:</strong> Investigate the delay in hand animation when using Yayo's Animation. Determine if it is a bug in this mod, Yayo's Animation, or a combination of both.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/mscvH5Mb">Trello Card</a></p>
+
+</body>
+</html>

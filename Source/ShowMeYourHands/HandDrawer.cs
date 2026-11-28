@@ -769,29 +769,7 @@ public class HandDrawer : ThingComp
         }
 
         return !ShowMeYourHandsMod.instance.Settings.ShowOnRace.TryGetValue(pawn.def.defName, out var showOnRace) ||
-               !showOnRace || isBodyHidden(pawn);
-    }
-
-    private static bool isBodyHidden(Pawn pawn)
-    {
-        if (pawn.Swimming)
-        {
-            return true;
-        }
-
-        if (pawn.GetPosture() == PawnPosture.Standing)
-        {
-            return false;
-        }
-
-        var drawBodyOverride = pawn.mindState?.duty?.def?.drawBodyOverride;
-        if (drawBodyOverride.HasValue)
-        {
-            return !drawBodyOverride.Value;
-        }
-
-        var bed = pawn.CurrentBed();
-        return bed != null && pawn.RaceProps.Humanlike && !bed.def.building.bed_showSleeperBody;
+               !showOnRace;
     }
 
     private bool tryDrawCarriedItemHands(Pawn pawn)
