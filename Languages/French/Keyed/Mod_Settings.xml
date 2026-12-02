@@ -76,4 +76,6 @@
   <SMYH.showhandscolonistsonly.label>Ne s'affiche que sur les colons</SMYH.showhandscolonistsonly.label>
   <SMYH.showhandscolonistsonly.tooltip>Les mains ne seront affichées que sur les colons, les esclaves, les mechs de la colonie et les autres pions contrôlés par le joueur.</SMYH.showhandscolonistsonly.tooltip>
   <SMYH.search.tooltip>Recherche par nom d'arme, nom de défense ou nom de mod</SMYH.search.tooltip>
+  <SMYH.replacementrenderer.label>Supposer que les moteurs de rendu de remplacement dessinent les armes</SMYH.replacementrenderer.label>
+  <SMYH.replacementrenderer.tooltip>Activez cette option si un mod contourne la méthode normale de dégainage des armes et que les mains tenant les armes disparaissent. Cela ne fonctionne que pour les remplacements qui continuent d'appeler cette méthode. Les mains peuvent apparaître sur des armes délibérément cachées, ou être mal positionnées.</SMYH.replacementrenderer.tooltip>
 </LanguageData>

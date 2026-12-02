@@ -76,4 +76,6 @@
   <SMYH.showhandscolonistsonly.label>Показывать только на колонистах</SMYH.showhandscolonistsonly.label>
   <SMYH.showhandscolonistsonly.tooltip>Руки будут показаны только у колонистов, рабов, колониальных мехов и других пешек, управляемых игроком.</SMYH.showhandscolonistsonly.tooltip>
   <SMYH.search.tooltip>Поиск по названию оружия, дефнаме или названию мода</SMYH.search.tooltip>
+  <SMYH.replacementrenderer.label>Предположим, что заменяющие рендереры отображают оружие</SMYH.replacementrenderer.label>
+  <SMYH.replacementrenderer.tooltip>Включите эту опцию, если мод игнорирует стандартный метод извлечения оружия и руки с оружием исчезают. Это помогает только в тех случаях, когда замена всё ещё вызывает данный метод. Руки могут появляться на намеренно скрытом оружии или располагаться некорректно.</SMYH.replacementrenderer.tooltip>
 </LanguageData>

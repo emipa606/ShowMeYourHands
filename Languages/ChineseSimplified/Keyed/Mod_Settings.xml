@@ -76,4 +76,6 @@
   <SMYH.showhandscolonistsonly.label>只显示在殖民者身上</SMYH.showhandscolonistsonly.label>
   <SMYH.showhandscolonistsonly.tooltip>手只会显示在殖民者、奴隶、殖民地机械人和其他玩家控制的棋子上。</SMYH.showhandscolonistsonly.tooltip>
   <SMYH.search.tooltip>按武器名称、防御名称或模组名称搜索</SMYH.search.tooltip>
+  <SMYH.replacementrenderer.label>假设替换渲染器会渲染武器</SMYH.replacementrenderer.label>
+  <SMYH.replacementrenderer.tooltip>如果某个模组跳过了常规的武器拔出方法，导致武器手部模型消失，请启用此选项。此功能仅对仍调用该方法的替换模型有效。手部模型可能会出现在被刻意隐藏的武器上，或位置不正确。</SMYH.replacementrenderer.tooltip>
 </LanguageData>

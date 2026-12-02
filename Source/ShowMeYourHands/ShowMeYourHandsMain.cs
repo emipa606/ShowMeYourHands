@@ -112,7 +112,9 @@ public static class ShowMeYourHandsMain
         // Betrayal
         "mrk.betrayal.standalone",
         // SmartCombat
-        "lordfelix.SmartCombat"
+        "lordfelix.SmartCombat",
+        // NewRatkinPlus
+        "com.NewRatkin.rimworld.mod.genedrawscale"
     ];
 
     static ShowMeYourHandsMain()

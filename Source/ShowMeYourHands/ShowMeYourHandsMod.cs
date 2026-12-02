@@ -480,6 +480,8 @@ internal class ShowMeYourHandsMod : Mod
             "SMYH.logging.tooltip".Translate());
         listingStandard.CheckboxLabeled("SMYH.rotation.label".Translate(), ref Settings.Rotation,
             "SMYH.rotation.tooltip".Translate());
+        listingStandard.CheckboxLabeled("SMYH.replacementrenderer.label".Translate(),
+            ref Settings.AssumeReplacementWeaponDrawn, "SMYH.replacementrenderer.tooltip".Translate());
         listingStandard.CheckboxLabeled("SMYH.matcharmor.label".Translate(), ref Settings.MatchArmorColor,
             "SMYH.matcharmor.tooltip".Translate());
         listingStandard.CheckboxLabeled("SMYH.matchartificiallimb.label".Translate(),

@@ -1,5 +1,9 @@
 # Changelog for ShowMeYourHands
 
+1.7.3 - Fix for ratkin
+Used DeepL to update translations for ChineseSimplified, French, German, Russian
+
+
 1.7.2 - Removed body check, fails on modded races
 
 

@@ -23,6 +23,8 @@
   <SMYH.logging.tooltip>Shows verbose logging, for finding errors</SMYH.logging.tooltip>
   <SMYH.rotation.label>Enable rotation support</SMYH.rotation.label>
   <SMYH.rotation.tooltip>Allows defining custom rotation of hands, this will only have effect when using a non-standard hand-texture</SMYH.rotation.tooltip>
+  <SMYH.replacementrenderer.label>Assume replacement renderers draw weapons</SMYH.replacementrenderer.label>
+  <SMYH.replacementrenderer.tooltip>Enable if a mod skips the normal weapon-drawing method and weapon hands disappear. This only helps replacements that still call that method. Hands may appear on deliberately hidden weapons, or be positioned incorrectly.</SMYH.replacementrenderer.tooltip>
   <SMYH.matchartificiallimb.label>Try to match replaced hands</SMYH.matchartificiallimb.label>
   <SMYH.matchartificiallimb.tooltip>If the pawns hands are replaced with an artificial hand, it will try to show the color of the artificial limb instead</SMYH.matchartificiallimb.tooltip>
   <SMYH.matchhandamounts.label>Dont show missing hands</SMYH.matchhandamounts.label>

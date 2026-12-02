@@ -8,6 +8,7 @@ namespace ShowMeYourHands;
 /// </summary>
 internal class ShowMeYourHandsModSettings : ModSettings
 {
+    public bool AssumeReplacementWeaponDrawn = true;
     public float BaseHandSize = 1f;
     public Dictionary<string, GeneratedHandPositionCacheEntry> GeneratedHandPositions = new();
     public Dictionary<string, SaveableVector3> ManualMainHandPositions = new();
@@ -16,7 +17,6 @@ internal class ShowMeYourHandsModSettings : ModSettings
     public Dictionary<string, SaveableVector3> ManualOffHandPositions = new();
     public Dictionary<string, float> ManualOffHandRotations = new();
     public Dictionary<string, ManualStyleHandEntry> ManualStyleHands = new();
-
     public bool MatchArmorColor;
     public bool MatchArtificialLimbColor;
     public bool MatchHandAmounts;
@@ -53,6 +53,7 @@ internal class ShowMeYourHandsModSettings : ModSettings
         base.ExposeData();
         Scribe_Values.Look(ref VerboseLogging, "VerboseLogging");
         Scribe_Values.Look(ref Rotation, "Rotation", ModsConfig.IsActive("andromeda.nicehands"));
+        Scribe_Values.Look(ref AssumeReplacementWeaponDrawn, "AssumeReplacementWeaponDrawn", true);
         Scribe_Values.Look(ref MatchArmorColor, "MatchArmorColor");
         Scribe_Values.Look(ref MatchArtificialLimbColor, "MatchArtificialLimbColor");
         Scribe_Values.Look(ref MatchHandAmounts, "MatchHandAmounts");

@@ -403,7 +403,7 @@ public class HandDrawer : ThingComp
 
         if (pawn.Rotation == Rot4.North && !mainMelee && !aiming)
         {
-            z += 0.1f;
+            z += 0.1f * PawnRenderer_DrawEquipmentAiming.WeaponDrawScale(mainHandWeapon);
         }
 
         mainWeaponLocation += adjustRenderOffsetFromDir(pawn, mainHandWeapon as ThingWithComps);
@@ -445,7 +445,8 @@ public class HandDrawer : ThingComp
 
             if (idle && !offMelee)
             {
-                z2 += pawn.Rotation == Rot4.South ? 0.05f : -0.05f;
+                z2 += (pawn.Rotation == Rot4.South ? 0.05f : -0.05f) *
+                      PawnRenderer_DrawEquipmentAiming.WeaponDrawScale(offHandWeapon);
             }
 
             offhandWeaponLocation += adjustRenderOffsetFromDir(pawn, offHandWeapon as ThingWithComps);
@@ -468,17 +469,18 @@ public class HandDrawer : ThingComp
 
     private static Vector2 getWeaponDrawSize(Thing weapon)
     {
+        var scale = PawnRenderer_DrawEquipmentAiming.WeaponDrawScale(weapon);
         if (!ShowMeYourHandsMod.instance.Settings.RepositionHands)
         {
-            return Vector2.one;
+            return Vector2.one * scale;
         }
 
         if (weapon.StyleDef?.Graphic != null)
         {
-            return weapon.Graphic.drawSize;
+            return weapon.Graphic.drawSize * scale;
         }
 
-        var size = weapon.def.graphicData?.drawSize.x ?? 1f;
+        var size = (weapon.def.graphicData?.drawSize.x ?? 1f) * scale;
         return new Vector2(size, size);
     }
 

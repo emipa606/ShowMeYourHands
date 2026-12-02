@@ -76,4 +76,6 @@
   <SMYH.showhandscolonistsonly.label>Nur bei Kolonisten anzeigen</SMYH.showhandscolonistsonly.label>
   <SMYH.showhandscolonistsonly.tooltip>Hände werden nur bei Kolonisten, Sklaven, Kolonie-Mechs und anderen vom Spieler kontrollierten Figuren angezeigt.</SMYH.showhandscolonistsonly.tooltip>
   <SMYH.search.tooltip>Suche nach Waffenname, Defname oder Modname</SMYH.search.tooltip>
+  <SMYH.replacementrenderer.label>Annahme: Ersatz-Renderer zeichnen Waffen</SMYH.replacementrenderer.label>
+  <SMYH.replacementrenderer.tooltip>Aktivieren Sie diese Option, wenn ein Mod die normale Methode zum Ziehen von Waffen umgeht und die Waffenhände verschwinden. Dies hilft nur bei Ersatzmodellen, die diese Methode weiterhin aufrufen. Bei absichtlich versteckten Waffen können die Hände erscheinen oder falsch positioniert sein.</SMYH.replacementrenderer.tooltip>
 </LanguageData>
