@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SMYH.settings>Налаштування</SMYH.settings>
+  <SMYH.summary>Підсумок</SMYH.summary>
+  <SMYH.summary.tooltip>Клікніть назву мода, щоб показати лише його зброю</SMYH.summary.tooltip>
+  <SMYH.unknown>Невідомо</SMYH.unknown>
+  <SMYH.uiscale.label>УВАГА \nМасштаб інтерфейсу не 1.0x. Для деякої зброї вікно налаштувань виглядатиме дивно.</SMYH.uiscale.label>
+  <SMYH.uiscale.tooltip>Деяку зброю треба повертати, бо її текстура має нестандартний кут. За масштабу, відмінного від 1.0x, поворот працює з вадами. На самі налаштування це не впливає.</SMYH.uiscale.tooltip>
+  <SMYH.copy.label>Копіювати ручні значення</SMYH.copy.label>
+  <SMYH.copy.tooltip>Копіює змінені значення у форматі XML, з якого можна зробити кращі стандартні налаштування</SMYH.copy.tooltip>
+  <SMYH.copy.button>Копіювати все</SMYH.copy.button>
+  <SMYH.copied>Змінені дані скопійовано.</SMYH.copied>
+  <SMYH.copyselected.button>Копіювати вибране</SMYH.copyselected.button>
+  <SMYH.paste.button>Вставити налаштування</SMYH.paste.button>
+  <SMYH.copyone.button>Копіювати налаштування</SMYH.copyone.button>
+  <SMYH.paste.info>Налаштування вставлено</SMYH.paste.info>
+  <SMYH.copy.info>Налаштування скопійовано</SMYH.copy.info>
+  <SMYH.resetall.label>Скидання ручних налаштувань</SMYH.resetall.label>
+  <SMYH.resetall.tooltip>Скинути всі задані налаштування рук</SMYH.resetall.tooltip>
+  <SMYH.resetall.button>Скинути все</SMYH.resetall.button>
+  <SMYH.resetselected.button>Скинути вибране</SMYH.resetselected.button>
+  <SMYH.logging.label>Докладний журнал</SMYH.logging.label>
+  <SMYH.logging.tooltip>Показує докладний журнал для пошуку помилок</SMYH.logging.tooltip>
+  <SMYH.rotation.label>Підтримка повороту</SMYH.rotation.label>
+  <SMYH.rotation.tooltip>Дозволяє задати поворот рук. Діє лише з нестандартною текстурою рук</SMYH.rotation.tooltip>
+  <SMYH.matchartificiallimb.label>Показувати замінені руки</SMYH.matchartificiallimb.label>
+  <SMYH.matchartificiallimb.tooltip>Якщо руки замінено протезами, буде показано колір протеза</SMYH.matchartificiallimb.tooltip>
+  <SMYH.matchhandamounts.label>Не показувати втрачені руки</SMYH.matchhandamounts.label>
+  <SMYH.matchhandamounts.tooltip>Якщо в персонажа немає кисті, на дворучній зброї видно лише головну руку</SMYH.matchhandamounts.tooltip>
+  <SMYH.showwhencarry.label>Показувати руки під час перенесення</SMYH.showwhencarry.label>
+  <SMYH.showwhencarry.tooltip>Малює руки, коли персонаж щось несе</SMYH.showwhencarry.tooltip>
+  <SMYH.showcrawling.label>Показувати руки під час повзання</SMYH.showcrawling.label>
+  <SMYH.showcrawling.tooltip>Показує руки, коли збитий персонаж повзе</SMYH.showcrawling.tooltip>
+  <SMYH.showothertimes.label>Завжди показувати руки</SMYH.showothertimes.label>
+  <SMYH.showothertimes.tooltip>Малює нерухомі руки з боків, коли персонаж нічого ними не робить. Є відомі вади, автор працює над кращим способом</SMYH.showothertimes.tooltip>
+  <SMYH.matcharmor.label>Враховувати колір броні</SMYH.matcharmor.label>
+  <SMYH.matcharmor.tooltip>Якщо броня вкриває кисті, їхній колір буде як у броні</SMYH.matcharmor.tooltip>
+  <SMYH.resizehands.label>Розмір рук за розміром тіла</SMYH.resizehands.label>
+  <SMYH.resizehands.tooltip>Підлаштовує руки під розмір персонажа. Може виглядати дивно, якщо раса має незвичні значення.</SMYH.resizehands.tooltip>
+  <SMYH.repositionhands.label>Зсувати руки на великій зброї</SMYH.repositionhands.label>
+  <SMYH.repositionhands.tooltip>Враховує більший розмір малювання зброї. Вимкніть, якщо інший мод змінює розмір, напр. анімації Yayo Combat 3.</SMYH.repositionhands.tooltip>
+  <SMYH.version.label>Версія мода: {0}</SMYH.version.label>
+  <SMYH.error.weapon>Помилка: зброї {0} немає в базі</SMYH.error.weapon>
+  <SMYH.error.hands>Помилка: немає даних рук для {0}</SMYH.error.hands>
+  <SMYH.error.texture>Помилка: немає даних текстури для {0}</SMYH.error.texture>
+  <SMYH.twohands.label>Дві руки</SMYH.twohands.label>
+  <SMYH.nohands.label>Без рук</SMYH.nohands.label>
+  <SMYH.mainhandhorizontal.label>Головна рука: горизонталь</SMYH.mainhandhorizontal.label>
+  <SMYH.mainhandvertical.label>Головна рука: вертикаль</SMYH.mainhandvertical.label>
+  <SMYH.mainhandrotation.label>Головна рука: поворот</SMYH.mainhandrotation.label>
+  <SMYH.renderbehind.label>Малювати за зброєю</SMYH.renderbehind.label>
+  <SMYH.offhandhorizontal.label>Друга рука: горизонталь</SMYH.offhandhorizontal.label>
+  <SMYH.offhandvertical.label>Друга рука: вертикаль</SMYH.offhandvertical.label>
+  <SMYH.offhandrotation.label>Друга рука: поворот</SMYH.offhandrotation.label>
+  <SMYH.style.label>Стиль:</SMYH.style.label>
+  <SMYH.styledefault.label>Стандартний</SMYH.styledefault.label>
+  <SMYH.degree>{0}°</SMYH.degree>
+  <SMYH.reset.button>Скинути</SMYH.reset.button>
+  <SMYH.undo.button>Відмінити</SMYH.undo.button>
+  <SMYH.save.button>Зберегти</SMYH.save.button>
+  <SMYH.resetsingle.confirm>Збережені налаштування рук для цієї зброї буде видалено, а стандартні відновлено</SMYH.resetsingle.confirm>
+  <SMYH.resetall.confirm>УСІ збережені налаштування рук для ВСІЄЇ зброї буде видалено, а стандартні відновлено</SMYH.resetall.confirm>
+  <SMYH.resetselected.confirm>Усі збережені налаштування рук для мода {0} буде видалено</SMYH.resetselected.confirm>
+  <SMYH.showhidden>Показати приховану зброю: {0}</SMYH.showhidden>
+  <SMYH.weaponrow.red>Стандартні налаштування</SMYH.weaponrow.red>
+  <SMYH.weaponrow.cyan>Особливі налаштування з мода</SMYH.weaponrow.cyan>
+  <SMYH.weaponrow.green>Налаштування гравця</SMYH.weaponrow.green>
+  <SMYH.draginfo>Тягніть ЛКМ, щоб розмістити головну руку, ПКМ — другу.</SMYH.draginfo>
+  <SMYH.rotate>Коліщатко повертає руки, з SHIFT — швидше</SMYH.rotate>
+  <SMYH.basehandsize.label>Базовий розмір рук: {0}</SMYH.basehandsize.label>
+  <SMYH.basehandsize.tooltip>Базовий розмір рук до перерахунку за розміром тіла</SMYH.basehandsize.tooltip>
+  <SMYH.showhandscolonistsonly.label>Лише в колоністів</SMYH.showhandscolonistsonly.label>
+  <SMYH.showhandscolonistsonly.tooltip>Руки видно лише в колоністів, рабів, механоїдів колонії та інших персонажів під контролем гравця.</SMYH.showhandscolonistsonly.tooltip>
+  <SMYH.showonraces.label>Увімкнені раси</SMYH.showonraces.label>
+  <SMYH.showonraces.search>Пошук</SMYH.showonraces.search>
+  <SMYH.search.tooltip>Пошук за назвою зброї, defName чи модом</SMYH.search.tooltip>
+  <SMYH.showonraces.reset>Скинути</SMYH.showonraces.reset>
+</LanguageData>
