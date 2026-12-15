@@ -1,5 +1,9 @@
 # Changelog for ShowMeYourHands
 
+1.7.4 - Ukranian translation added, thanks epikSTAR-1
+Used DeepL to update translations for Ukrainian (Українська)
+
+
 1.7.3 - Fix for ratkin
 Used DeepL to update translations for ChineseSimplified, French, German, Russian
 
