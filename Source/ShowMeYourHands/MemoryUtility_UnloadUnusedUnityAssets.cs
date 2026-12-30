@@ -16,8 +16,5 @@ public static class MemoryUtility_UnloadUnusedUnityAssets
         ShowMeYourHandsMain.pawnBodySizes = new Dictionary<Pawn, float>();
         ShowMeYourHandsMain.pawnsMissingAHand = new Dictionary<Pawn, bool>();
         ShowMeYourHandsMain.colorDictionary = new Dictionary<Thing, Color>();
-        ShowMeYourHandsMain.flippedHandMeshes = new Dictionary<Pawn, Mesh>();
-        ShowMeYourHandsMain.handMeshes = new Dictionary<Pawn, Mesh>();
-        ShowMeYourHandsMain.pawnMeshes = new Dictionary<Pawn, Mesh>();
     }
 }

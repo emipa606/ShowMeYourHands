@@ -1,5 +1,16 @@
 # Changelog for ShowMeYourHands
 
+1.7.7 - Hands no longer show inside Exosuit Framework mechs
+Hands are disabled during melee combat if Kindred - Vampires is loaded
+Verified multiple mods, removed patch warnings
+Added option to set handsize multiplier for races where hands would have the wrong size based on bodysize
+Fixed caching issue when body size change, with age, genes etc.
+Syntroids and similar races with custom hand-defs should now show both hands correctly
+When always showing hands, they will follow pawn rotation, for example when sleeping with head pointing down
+Hands will not show if pawn body is hidden by bed-definition
+Used DeepL to update translations for Ukrainian (Українська), ChineseSimplified, ChineseTraditional, French, German, Russian
+
+
 1.7.6 - Updated French-translation, thanks VincentRoth
 
 

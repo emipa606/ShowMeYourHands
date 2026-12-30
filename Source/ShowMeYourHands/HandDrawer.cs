@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ColorMine.ColorSpaces;
 using ColorMine.ColorSpaces.Comparisons;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -13,6 +14,9 @@ namespace ShowMeYourHands;
 [StaticConstructorOnStartup]
 public class HandDrawer : ThingComp
 {
+    private static readonly GetBodyPosDelegate getBodyPos =
+        AccessTools.MethodDelegate<GetBodyPosDelegate>(AccessTools.Method(typeof(PawnRenderer), "GetBodyPos"));
+
     public Vector3 ItemHeldLocation;
     private int LastDrawn;
     private Vector3 MainHand;
@@ -355,7 +359,8 @@ public class HandDrawer : ThingComp
 
     private static void ensurePawnBodySizeCached(Pawn pawn)
     {
-        if (ShowMeYourHandsMain.pawnBodySizes.ContainsKey(pawn))
+        // Genes, hediffs and age can change the size at any time. Counts frames so it also updates while paused
+        if (ShowMeYourHandsMain.pawnBodySizes.ContainsKey(pawn) && (Time.frameCount + pawn.thingIDNumber) % 60 != 0)
         {
             return;
         }
@@ -377,6 +382,12 @@ public class HandDrawer : ThingComp
             {
                 bodySize = BigAndSmallFramework.GetModifiedSize(pawn, bodySize);
             }
+        }
+
+        if (ShowMeYourHandsMod.instance.Settings.RaceSizeMultipliers.TryGetValue(pawn.def.defName,
+                out var multiplier))
+        {
+            bodySize *= multiplier;
         }
 
         ShowMeYourHandsMain.pawnBodySizes[pawn] = 0.8f * bodySize;
@@ -528,12 +539,13 @@ public class HandDrawer : ThingComp
         var sideOffset = new Vector3(0.2f, 0, 0);
         var layerOffset = new Vector3(0, 0.1f, 0);
         var heightOffset = new Vector3(0, 0, 0.7f * bodySize / 2);
-        if (!TryGetAllTimeBasePosition(pawn, bodySize, heightOffset, ref sideOffset, out var basePosition))
+        if (!TryGetAllTimeBasePosition(pawn, bodySize, heightOffset, ref sideOffset, out var basePosition,
+                out var facing, out var bodyAngle))
         {
             return;
         }
 
-        if (!DrawAllTimeMainHand(pawn, mesh, mainSingle, basePosition, sideOffset, layerOffset))
+        if (!DrawAllTimeMainHand(pawn, facing, bodyAngle, mesh, mainSingle, basePosition, sideOffset, layerOffset))
         {
             return;
         }
@@ -543,7 +555,7 @@ public class HandDrawer : ThingComp
             return;
         }
 
-        DrawAllTimeOffHand(pawn, mesh, mainSingle, basePosition, sideOffset, layerOffset);
+        DrawAllTimeOffHand(pawn, facing, bodyAngle, mesh, mainSingle, basePosition, sideOffset, layerOffset);
     }
 
     private static bool TryGetAllTimeHandDrawData(Pawn pawn, out Mesh mesh, out Material mainSingle,
@@ -565,12 +577,32 @@ public class HandDrawer : ThingComp
 
     private static bool TryGetAllTimeBasePosition(Pawn pawn, float bodySize, Vector3 heightOffset,
         ref Vector3 sideOffset,
-        out Vector3 basePosition)
+        out Vector3 basePosition, out Rot4 facing, out float bodyAngle)
     {
         basePosition = pawn.DrawPos - heightOffset;
+        facing = pawn.Rotation;
+        bodyAngle = 0f;
         if (!pawn.Crawling)
         {
-            return !pawn.Downed;
+            if (pawn.Downed)
+            {
+                return false;
+            }
+
+            var posture = pawn.GetPosture();
+            if (posture == PawnPosture.Standing)
+            {
+                return true;
+            }
+
+            // Use the same position, facing and altitude as the body, so anything covering it also covers the hands
+            var renderer = pawn.Drawer.renderer;
+            var bodyPosition = getBodyPos(renderer, pawn.DrawPos, posture, out var showBody);
+            facing = renderer.LayingFacing();
+            bodyAngle = renderer.BodyAngle(PawnRenderFlags.None);
+            basePosition = bodyPosition + pawn.ageTracker.CurLifeStage.bodyDrawOffset -
+                           heightOffset.RotatedBy(bodyAngle);
+            return showBody;
         }
 
         var offsetPercent = Mathf.Clamp(
@@ -602,36 +634,43 @@ public class HandDrawer : ThingComp
         return true;
     }
 
-    private static bool DrawAllTimeMainHand(Pawn pawn, Mesh mesh, Material mainSingle, Vector3 basePosition,
-        Vector3 sideOffset, Vector3 layerOffset)
+    private static void drawAllTimeHand(Mesh mesh, Material material, Vector3 basePosition, Vector3 offset,
+        float bodyAngle)
     {
-        if (pawn.Rotation == Rot4.North)
+        Graphics.DrawMesh(mesh, basePosition + offset.RotatedBy(bodyAngle),
+            Quaternion.AngleAxis(bodyAngle, Vector3.up), material, 0);
+    }
+
+    private static bool DrawAllTimeMainHand(Pawn pawn, Rot4 facing, float bodyAngle, Mesh mesh, Material mainSingle,
+        Vector3 basePosition, Vector3 sideOffset, Vector3 layerOffset)
+    {
+        if (facing == Rot4.North)
         {
-            Graphics.DrawMesh(mesh, basePosition + sideOffset - layerOffset, new Quaternion(), mainSingle, 0);
+            drawAllTimeHand(mesh, mainSingle, basePosition, sideOffset - layerOffset, bodyAngle);
             return true;
         }
 
-        if (pawn.Rotation == Rot4.South)
+        if (facing == Rot4.South)
         {
-            Graphics.DrawMesh(mesh, basePosition - sideOffset + layerOffset, new Quaternion(), mainSingle, 0);
+            drawAllTimeHand(mesh, mainSingle, basePosition, layerOffset - sideOffset, bodyAngle);
             return true;
         }
 
-        if (pawn.Rotation == Rot4.East)
+        if (facing == Rot4.East)
         {
             if (pawn.Crawling)
             {
-                Graphics.DrawMesh(mesh, basePosition + sideOffset, new Quaternion(), mainSingle, 0);
+                drawAllTimeHand(mesh, mainSingle, basePosition, sideOffset, bodyAngle);
                 return true;
             }
 
-            Graphics.DrawMesh(mesh, basePosition + layerOffset, new Quaternion(), mainSingle, 0);
+            drawAllTimeHand(mesh, mainSingle, basePosition, layerOffset, bodyAngle);
             return false;
         }
 
-        if (pawn.Rotation == Rot4.West && pawn.Crawling)
+        if (facing == Rot4.West && pawn.Crawling)
         {
-            Graphics.DrawMesh(mesh, basePosition - sideOffset, new Quaternion(), mainSingle, 0);
+            drawAllTimeHand(mesh, mainSingle, basePosition, -sideOffset, bodyAngle);
         }
 
         return true;
@@ -654,29 +693,29 @@ public class HandDrawer : ThingComp
             apparel.def?.thingClass?.FullName == "CombatExtended.Apparel_Shield");
     }
 
-    private static void DrawAllTimeOffHand(Pawn pawn, Mesh mesh, Material mainSingle,
+    private static void DrawAllTimeOffHand(Pawn pawn, Rot4 facing, float bodyAngle, Mesh mesh, Material mainSingle,
         Vector3 basePosition, Vector3 sideOffset, Vector3 layerOffset)
     {
-        if (pawn.Rotation == Rot4.North)
+        if (facing == Rot4.North)
         {
-            Graphics.DrawMesh(mesh, basePosition - sideOffset - layerOffset, new Quaternion(), mainSingle, 0);
+            drawAllTimeHand(mesh, mainSingle, basePosition, -sideOffset - layerOffset, bodyAngle);
             return;
         }
 
-        if (pawn.Rotation == Rot4.South)
+        if (facing == Rot4.South)
         {
-            Graphics.DrawMesh(mesh, basePosition + sideOffset + layerOffset, new Quaternion(), mainSingle, 0);
+            drawAllTimeHand(mesh, mainSingle, basePosition, sideOffset + layerOffset, bodyAngle);
             return;
         }
 
         if (pawn.Crawling)
         {
-            var crawlOffset = pawn.Rotation == Rot4.West ? -sideOffset * 2 : sideOffset * 2;
-            Graphics.DrawMesh(mesh, basePosition + crawlOffset, new Quaternion(), mainSingle, 0);
+            var crawlOffset = facing == Rot4.West ? -sideOffset * 2 : sideOffset * 2;
+            drawAllTimeHand(mesh, mainSingle, basePosition, crawlOffset, bodyAngle);
             return;
         }
 
-        Graphics.DrawMesh(mesh, basePosition + layerOffset, new Quaternion(), mainSingle, 0);
+        drawAllTimeHand(mesh, mainSingle, basePosition, layerOffset, bodyAngle);
     }
 
     private void DrawHandsOnItem(Pawn pawn)
@@ -686,25 +725,7 @@ public class HandDrawer : ThingComp
             return;
         }
 
-        if (!ShowMeYourHandsMain.pawnBodySizes.ContainsKey(pawn))
-        {
-            var bodySize = 1f;
-            if (ShowMeYourHandsMod.instance.Settings.ResizeHands)
-            {
-                if (pawn.RaceProps != null)
-                {
-                    bodySize = pawn.RaceProps.baseBodySize;
-                }
-
-                if (ShowMeYourHandsMain.BabiesAndChildrenLoaded && ShowMeYourHandsMain.GetBodySizeScaling != null)
-                {
-                    bodySize = (float)(ShowMeYourHandsMain.GetBodySizeScaling.Invoke(null, [pawn]) ?? 1f);
-                }
-            }
-
-            ShowMeYourHandsMain.pawnBodySizes[pawn] = 0.8f * bodySize;
-        }
-
+        ensurePawnBodySizeCached(pawn);
         _ = HandColor;
         var mesh = ShowMeYourHandsMain.GetMeshFromPawn(pawn);
         var mainHandTex = ShowMeYourHandsMain.mainHandGraphics[pawn];
@@ -765,6 +786,11 @@ public class HandDrawer : ThingComp
 
     private static bool shouldSkipPawnPostDraw(Pawn pawn)
     {
+        if (pawn.IsHiddenFromPlayer() || isWearingExosuit(pawn))
+        {
+            return true;
+        }
+
         if (ShowMeYourHandsMod.instance.Settings.ShowHandsOnlyOnColonists && !pawn.IsPlayerControlled)
         {
             return true;
@@ -772,6 +798,17 @@ public class HandDrawer : ThingComp
 
         return !ShowMeYourHandsMod.instance.Settings.ShowOnRace.TryGetValue(pawn.def.defName, out var showOnRace) ||
                !showOnRace;
+    }
+
+    private static bool isWearingExosuit(Pawn pawn)
+    {
+        var coreType = ShowMeYourHandsMain.ExosuitCoreType;
+        if (coreType == null || pawn.apparel == null)
+        {
+            return false;
+        }
+
+        return pawn.apparel.WornApparel.Any(coreType.IsInstanceOfType);
     }
 
     private bool tryDrawCarriedItemHands(Pawn pawn)
@@ -863,16 +900,16 @@ public class HandDrawer : ThingComp
             return;
         }
 
-        ShowMeYourHandsMain.pawnsMissingAHand[pawn] = pawn.health.hediffSet
-                .GetNotMissingParts().Count(record => record.def == ShowMeYourHandsMain.HandDef) +
+        ShowMeYourHandsMain.pawnsMissingAHand[pawn] =
+            pawn.RaceProps.body.AllParts.Any(ShowMeYourHandsMain.IsHandPart) &&
+            pawn.health.hediffSet.GetNotMissingParts().Count(ShowMeYourHandsMain.IsHandPart) +
             addedHands?.Count() < 2;
     }
 
     private static bool shouldUseApparelColor(Pawn pawn)
     {
-        return ShowMeYourHandsMod.instance.Settings.MatchArmorColor && (from apparel in pawn.apparel.WornApparel
-            where apparel.def.apparel.bodyPartGroups.Any(def => def.defName == "Hands")
-            select apparel).Any();
+        return ShowMeYourHandsMod.instance.Settings.MatchArmorColor && pawn.apparel?.WornApparel.Any(apparel =>
+            apparel.def.apparel.bodyPartGroups.Any(def => def.defName == "Hands")) == true;
     }
 
     private static Color getLimbOrBaseColor(Color baseColor, IEnumerable<Hediff> addedHands, out Color secondColor)
@@ -1041,4 +1078,7 @@ public class HandDrawer : ThingComp
         greatestValue.a = MaxValue;
         return greatestValue;
     }
+
+    private delegate Vector3 GetBodyPosDelegate(PawnRenderer renderer, Vector3 drawLoc, PawnPosture posture,
+        out bool showBody);
 }

@@ -78,4 +78,5 @@
   <SMYH.search.tooltip>Suche nach Waffenname, Defname oder Modname</SMYH.search.tooltip>
   <SMYH.replacementrenderer.label>Annahme: Ersatz-Renderer zeichnen Waffen</SMYH.replacementrenderer.label>
   <SMYH.replacementrenderer.tooltip>Aktivieren Sie diese Option, wenn ein Mod die normale Methode zum Ziehen von Waffen umgeht und die Waffenhände verschwinden. Dies hilft nur bei Ersatzmodellen, die diese Methode weiterhin aufrufen. Bei absichtlich versteckten Waffen können die Hände erscheinen oder falsch positioniert sein.</SMYH.replacementrenderer.tooltip>
+  <SMYH.showonraces.sizemultiplier.tooltip>Handgröße im Verhältnis zur Körpergröße der Rasse. Verringere diesen Wert, wenn die Rasse kleiner dargestellt wird, als es ihre Körpergröße vermuten lässt.</SMYH.showonraces.sizemultiplier.tooltip>
 </LanguageData>

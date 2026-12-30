@@ -25,9 +25,6 @@ public static class ShowMeYourHandsMain
     public static Dictionary<Pawn, bool> pawnsMissingAHand = new();
     public static Dictionary<Thing, Color> colorDictionary = new();
     public static readonly Dictionary<ThingDef, Color> raceDictionary = new();
-    public static Dictionary<Pawn, Mesh> pawnMeshes = new();
-    public static Dictionary<Pawn, Mesh> handMeshes = new();
-    public static Dictionary<Pawn, Mesh> flippedHandMeshes = new();
     public static readonly List<ThingDef> allRaces;
 
     public static readonly MethodInfo CarryWeaponMethod =
@@ -43,13 +40,16 @@ public static class ShowMeYourHandsMain
 
     public static readonly bool MeleeAnimationsLoaded;
 
+    // Null when Exosuit Framework is not loaded
+    public static readonly Type ExosuitCoreType = AccessTools.TypeByName("Exosuit.Exosuit_Core");
+
     public static readonly MethodInfo GetBodySizeScaling;
 
     public static readonly bool OversizedWeaponLoaded;
 
     public static readonly bool EnableOversizedLoaded;
 
-    public static readonly BodyPartDef HandDef;
+    private static readonly BodyPartDef HandDef;
 
     public static readonly Dictionary<HediffDef, Color> HediffColors;
 
@@ -114,12 +114,19 @@ public static class ShowMeYourHandsMain
         // SmartCombat
         "lordfelix.SmartCombat",
         // NewRatkinPlus
-        "com.NewRatkin.rimworld.mod.genedrawscale"
+        "com.NewRatkin.rimworld.mod.genedrawscale",
+        // combat motion and parry
+        "choco.combatmotion.visuals",
+        "choco.combatmotion.drawswap",
+        // Kindred - Vampires & Werewolves of the Rim
+        "local.kindred"
     ];
 
     static ShowMeYourHandsMain()
     {
-        MeleeAnimationsLoaded = ModLister.GetActiveModWithIdentifier("co.uk.epicguru.meleeanimation", true) != null;
+        MeleeAnimationsLoaded =
+            ModLister.GetActiveModWithIdentifier("co.uk.epicguru.meleeanimation", true) != null ||
+            ModLister.GetActiveModWithIdentifier("tanyavonhart.kindred", true) != null;
         BabiesAndChildrenLoaded = ModLister.GetActiveModWithIdentifier("babies.and.children.continued", true) != null;
         BigAndSmallLoaded = ModLister.GetActiveModWithIdentifier("RedMattis.BetterPrerequisites", true) != null;
 
@@ -187,9 +194,16 @@ public static class ShowMeYourHandsMain
         LogMessage(
             "RIMMSqol loaded, will remove their destructive Prefixes for the rotation-methods", true);
         var original = typeof(Pawn_RotationTracker).GetMethod("FaceCell");
-        harmony.Unpatch(original, HarmonyPatchType.Prefix, "RIMMSqol");
+        if (original != null)
+        {
+            harmony.Unpatch(original, HarmonyPatchType.Prefix, "RIMMSqol");
+        }
+
         original = typeof(Pawn_RotationTracker).GetMethod("Face");
-        harmony.Unpatch(original, HarmonyPatchType.Prefix, "RIMMSqol");
+        if (original != null)
+        {
+            harmony.Unpatch(original, HarmonyPatchType.Prefix, "RIMMSqol");
+        }
     }
 
     public static void LogMessage(string message, bool forced = false, bool warning = false)
@@ -208,9 +222,26 @@ public static class ShowMeYourHandsMain
         Log.Message($"[ShowMeYourHands]: {message}");
     }
 
+    // Some races use their own hand BodyPartDef, so also accept the top part of the "Hands" group
+    public static bool IsHandPart(BodyPartRecord part)
+    {
+        return part.def == HandDef || isInHandsGroup(part) && !isInHandsGroup(part.parent);
+    }
+
+    private static bool isInHandsGroup(BodyPartRecord part)
+    {
+        return part?.groups?.Any(group => group.defName == "Hands") == true;
+    }
+
+    public static bool ShowOnRaceByDefault(ThingDef race)
+    {
+        // Humanlike mechs from the Fortified framework are not flagged as Humanlike
+        return race.race.Humanlike || race.thingClass?.GetInterface("Fortified.IHumanlikeMech") != null;
+    }
+
     public static bool HediffContainsHand(BodyPartRecord addedPart)
     {
-        if (addedPart.def == HandDef)
+        if (IsHandPart(addedPart))
         {
             return true;
         }
@@ -226,32 +257,8 @@ public static class ShowMeYourHandsMain
 
     public static Mesh GetMeshFromPawn(Pawn pawn, bool flipped = false)
     {
-        if (flipped)
-        {
-            if (!flippedHandMeshes.ContainsKey(pawn))
-            {
-                flippedHandMeshes[pawn] =
-                    MeshMakerPlanes.NewPlaneMesh(
-                        pawnBodySizes[pawn] * ShowMeYourHandsMod.instance.Settings.BaseHandSize, true);
-            }
-
-            return flippedHandMeshes[pawn];
-        }
-
-        if (!handMeshes.ContainsKey(pawn))
-        {
-            handMeshes[pawn] =
-                MeshMakerPlanes.NewPlaneMesh(pawnBodySizes[pawn] * ShowMeYourHandsMod.instance.Settings.BaseHandSize,
-                    false);
-        }
-
-        return handMeshes[pawn];
-    }
-
-    public static void ResetMeshes()
-    {
-        handMeshes.Clear();
-        flippedHandMeshes.Clear();
+        var size = Vector2.one * (pawnBodySizes[pawn] * ShowMeYourHandsMod.instance.Settings.BaseHandSize);
+        return MeshPool.GridPlane(size, flipped);
     }
 
     public static Pawn TryGetWeaponOwner(Thing weapon)

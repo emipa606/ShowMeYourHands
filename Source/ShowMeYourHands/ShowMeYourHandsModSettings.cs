@@ -20,6 +20,7 @@ internal class ShowMeYourHandsModSettings : ModSettings
     public bool MatchArmorColor;
     public bool MatchArtificialLimbColor;
     public bool MatchHandAmounts;
+    public Dictionary<string, float> RaceSizeMultipliers = new();
     public bool RepositionHands = true;
     public bool ResizeHands = true;
     public bool Rotation = ModsConfig.IsActive("andromeda.nicehands");
@@ -45,6 +46,8 @@ internal class ShowMeYourHandsModSettings : ModSettings
     private List<float> manualOffHandRotationsValues;
     private List<string> manualStyleHandsKeys;
     private List<ManualStyleHandEntry> manualStyleHandsValues;
+    private List<string> raceSizeMultipliersKeys;
+    private List<float> raceSizeMultipliersValues;
     private List<string> showOnRaceKeys;
     private List<bool> showOnRaceValues;
 
@@ -84,6 +87,9 @@ internal class ShowMeYourHandsModSettings : ModSettings
         Scribe_Collections.Look(ref ShowOnRace, "ShowOnRace", LookMode.Value,
             LookMode.Value,
             ref showOnRaceKeys, ref showOnRaceValues);
+        Scribe_Collections.Look(ref RaceSizeMultipliers, "RaceSizeMultipliers", LookMode.Value,
+            LookMode.Value,
+            ref raceSizeMultipliersKeys, ref raceSizeMultipliersValues);
 
         if (Scribe.mode != LoadSaveMode.PostLoadInit)
         {
@@ -92,6 +98,7 @@ internal class ShowMeYourHandsModSettings : ModSettings
 
         GeneratedHandPositions ??= new Dictionary<string, GeneratedHandPositionCacheEntry>();
         ManualStyleHands ??= new Dictionary<string, ManualStyleHandEntry>();
+        RaceSizeMultipliers ??= new Dictionary<string, float>();
     }
 
     public void ResetManualValues()

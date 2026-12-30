@@ -77,4 +77,5 @@
   <SMYH.showonraces.search>Search</SMYH.showonraces.search>
   <SMYH.search.tooltip>Search by weapon name, defname or modname</SMYH.search.tooltip>
   <SMYH.showonraces.reset>Reset</SMYH.showonraces.reset>
+  <SMYH.showonraces.sizemultiplier.tooltip>Hand size relative to the body size of the race. Lower this if the race is drawn smaller than its body size suggests.</SMYH.showonraces.sizemultiplier.tooltip>
 </LanguageData>

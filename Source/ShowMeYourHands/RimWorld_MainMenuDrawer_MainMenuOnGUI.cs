@@ -36,16 +36,29 @@ public static class RimWorld_MainMenuDrawer_MainMenuOnGUI
         UpdateHandDefinitions();
 
         var original = typeof(PawnRenderUtility).GetMethod(nameof(PawnRenderUtility.DrawEquipmentAiming));
+        if (original == null)
+        {
+            return;
+        }
+
         var patches = Harmony.GetPatchInfo(original);
         var postfix = typeof(PawnRenderer_DrawEquipmentAiming).GetMethod(nameof(PawnRenderer_DrawEquipmentAiming
             .ConfirmWeaponDraw));
-        ShowMeYourHandsMain.harmony.Patch(original, postfix: new HarmonyMethod(postfix, Priority.Last));
+        if (postfix != null)
+        {
+            ShowMeYourHandsMain.harmony.Patch(original, postfix: new HarmonyMethod(postfix, Priority.Last));
+        }
+
         var prefix =
             typeof(PawnRenderer_DrawEquipmentAiming).GetMethod(nameof(PawnRenderer_DrawEquipmentAiming
                 .SaveWeaponLocation));
         if (patches is null)
         {
-            ShowMeYourHandsMain.harmony.Patch(original, new HarmonyMethod(prefix, Priority.High));
+            if (prefix != null)
+            {
+                ShowMeYourHandsMain.harmony.Patch(original, new HarmonyMethod(prefix, Priority.High));
+            }
+
             return;
         }
 
@@ -57,18 +70,21 @@ public static class RimWorld_MainMenuDrawer_MainMenuOnGUI
             "com.github.automatic1111.rimlaser"
         };
 
-        ShowMeYourHandsMain.harmony.Patch(original, new HarmonyMethod(prefix, Priority.First));
-
-        foreach (var patch in patches.Prefixes.Where(patch => modifyingPatches.Contains(patch.owner)))
+        if (prefix != null)
         {
-            ShowMeYourHandsMain.harmony.Patch(original, new HarmonyMethod(prefix, -1, null, [patch.owner]));
-        }
+            ShowMeYourHandsMain.harmony.Patch(original, new HarmonyMethod(prefix, Priority.First));
 
-        ShowMeYourHandsMain.harmony.Patch(original, new HarmonyMethod(prefix, Priority.Last));
+            foreach (var patch in patches.Prefixes.Where(patch => modifyingPatches.Contains(patch.owner)))
+            {
+                ShowMeYourHandsMain.harmony.Patch(original, new HarmonyMethod(prefix, -1, null, [patch.owner]));
+            }
+
+            ShowMeYourHandsMain.harmony.Patch(original, new HarmonyMethod(prefix, Priority.Last));
+        }
 
         patches = Harmony.GetPatchInfo(original);
 
-        if (patches.Prefixes.Count > 0)
+        if (patches is { Prefixes.Count: > 0 })
         {
             ShowMeYourHandsMain.LogMessage($"{patches.Prefixes.Count} current active prefixes");
             foreach (var patch in patches.Prefixes.OrderByDescending(patch => patch.priority))
@@ -80,9 +96,11 @@ public static class RimWorld_MainMenuDrawer_MainMenuOnGUI
             }
         }
 
-        if (patches.Transpilers.Count <= 0)
+        switch (patches)
         {
-            return;
+            case { Transpilers.Count: <= 0 }:
+            case null:
+                return;
         }
 
         ShowMeYourHandsMain.LogMessage($"{patches.Transpilers.Count} current active transpilers");
@@ -113,7 +131,7 @@ public static class RimWorld_MainMenuDrawer_MainMenuOnGUI
                 continue;
             }
 
-            ShowMeYourHandsMod.instance.Settings.ShowOnRace[def.defName] = def.race.Humanlike;
+            ShowMeYourHandsMod.instance.Settings.ShowOnRace[def.defName] = ShowMeYourHandsMain.ShowOnRaceByDefault(def);
             changed = true;
         }
 

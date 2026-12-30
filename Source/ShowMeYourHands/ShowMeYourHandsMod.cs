@@ -182,7 +182,7 @@ internal class ShowMeYourHandsMod : Mod
     public override void WriteSettings()
     {
         base.WriteSettings();
-        ShowMeYourHandsMain.ResetMeshes();
+        ShowMeYourHandsMain.pawnBodySizes.Clear();
         RimWorld_MainMenuDrawer_MainMenuOnGUI.UpdateHandDefinitions();
         searchString = string.Empty;
     }
@@ -577,9 +577,10 @@ internal class ShowMeYourHandsMod : Mod
         Widgets.Label(labelRect, "SMYH.showonraces.label".Translate());
         if (Widgets.ButtonText(labelRect.RightHalf(), "SMYH.showonraces.reset".Translate()))
         {
+            instance.Settings.RaceSizeMultipliers.Clear();
             foreach (var raceDef in ShowMeYourHandsMain.allRaces)
             {
-                instance.Settings.ShowOnRace[raceDef.defName] = raceDef.race.Humanlike;
+                instance.Settings.ShowOnRace[raceDef.defName] = ShowMeYourHandsMain.ShowOnRaceByDefault(raceDef);
             }
         }
 
@@ -608,16 +609,40 @@ internal class ShowMeYourHandsMod : Mod
             instance.Settings.ShowOnRace.TryGetValue(raceDef.defName, out var show);
             var rowRect = scrollListing.GetRect(25f);
             Widgets.ThingIcon(new Rect(rowRect.x, rowRect.y, iconSize.x, iconSize.y), raceDef);
-            Widgets.Label(
-                new Rect(rowRect.x + iconSize.x + 4f, rowRect.y, rowRect.width - iconSize.x - 30f,
-                    rowRect.height), $"{raceDef.LabelCap} ({raceDef.defName})");
+            var sliderRect = new Rect(rowRect.xMax - 184f, rowRect.y + 4f, 150f, rowRect.height - 4f);
+            var valueRect = new Rect(sliderRect.x - 55f, rowRect.y, 50f, rowRect.height);
+            var nameRect = new Rect(rowRect.x + iconSize.x + 4f, rowRect.y,
+                valueRect.x - rowRect.x - iconSize.x - 8f, rowRect.height);
+            Widgets.Label(nameRect, $"{raceDef.LabelCap} ({raceDef.defName})".Truncate(nameRect.width));
             Widgets.Checkbox(rowRect.xMax - 24f, rowRect.y, ref show);
-            TooltipHandler.TipRegion(rowRect, raceDef.description);
+            TooltipHandler.TipRegion(nameRect, $"{raceDef.LabelCap} ({raceDef.defName})\n\n{raceDef.description}");
             instance.Settings.ShowOnRace[raceDef.defName] = show;
+            if (show)
+            {
+                drawRaceSizeSlider(raceDef, valueRect, sliderRect);
+            }
         }
 
         scrollListing.End();
         Widgets.EndScrollView();
+    }
+
+    private static void drawRaceSizeSlider(ThingDef raceDef, Rect valueRect, Rect sliderRect)
+    {
+        var multiplier = instance.Settings.RaceSizeMultipliers.GetValueOrDefault(raceDef.defName, 1f);
+
+        Widgets.Label(valueRect, multiplier.ToStringPercent());
+        multiplier = Widgets.HorizontalSlider(sliderRect, multiplier, 0.1f, 3f, roundTo: 0.05f);
+        TooltipHandler.TipRegion(sliderRect, "SMYH.showonraces.sizemultiplier.tooltip".Translate());
+
+        if (Mathf.Approximately(multiplier, 1f))
+        {
+            instance.Settings.RaceSizeMultipliers.Remove(raceDef.defName);
+        }
+        else
+        {
+            instance.Settings.RaceSizeMultipliers[raceDef.defName] = multiplier;
+        }
     }
 
     private void drawWeaponOptions(Rect frameRect)
@@ -718,9 +743,14 @@ internal class ShowMeYourHandsMod : Mod
 
     private static string styleLabel(ThingStyleDef style)
     {
-        return !string.IsNullOrEmpty(style.label) ? style.LabelCap.ToString() :
-            !string.IsNullOrEmpty(style.Category?.label) ? $"{style.Category.LabelCap} ({style.defName})" :
-            style.defName;
+        if (!string.IsNullOrEmpty(style.label))
+        {
+            return style.LabelCap.ToString();
+        }
+
+        return !string.IsNullOrEmpty(style.Category?.label)
+            ? $"{style.Category.LabelCap} ({style.defName})"
+            : style.defName;
     }
 
     private void selectWeaponStyle(ThingStyleDef style)
@@ -830,14 +860,13 @@ internal class ShowMeYourHandsMod : Mod
         listingStandard.NewColumn();
         listingStandard.Gap(217);
         listingStandard.CheckboxLabeled("SMYH.twohands.label".Translate(), ref currentHasOffHand);
-        if (currentHasOffHand)
+        switch (currentHasOffHand)
         {
-            currentNoHands = false;
-        }
-
-        if (!currentHasOffHand)
-        {
-            return;
+            case true:
+                currentNoHands = false;
+                break;
+            case false:
+                return;
         }
 
         listingStandard.Label("SMYH.offhandhorizontal.label".Translate());

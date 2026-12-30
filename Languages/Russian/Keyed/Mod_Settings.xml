@@ -78,4 +78,5 @@
   <SMYH.search.tooltip>Поиск по названию оружия, дефнаме или названию мода</SMYH.search.tooltip>
   <SMYH.replacementrenderer.label>Предположим, что заменяющие рендереры отображают оружие</SMYH.replacementrenderer.label>
   <SMYH.replacementrenderer.tooltip>Включите эту опцию, если мод игнорирует стандартный метод извлечения оружия и руки с оружием исчезают. Это помогает только в тех случаях, когда замена всё ещё вызывает данный метод. Руки могут появляться на намеренно скрытом оружии или располагаться некорректно.</SMYH.replacementrenderer.tooltip>
+  <SMYH.showonraces.sizemultiplier.tooltip>Размер руки по отношению к размеру тела данной расы. Уменьшите это значение, если раса изображается меньше, чем предполагает размер её тела.</SMYH.showonraces.sizemultiplier.tooltip>
 </LanguageData>
